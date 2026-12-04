@@ -1,0 +1,9 @@
+#!name = 节点参数
+#!desc = 长按节点查看节点的配置参数（协议、服务器、端口、SNI、传输等）
+#!author = binbankm
+#!homepage = https://github.com/binbankm/My
+#!icon = https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Gallery/Color/Area.png
+#!date = 2026-12-04 00:30:00
+
+[Script]
+generic script-path=https://raw.githubusercontent.com/binbankm/My/main/Scripts/Loon/node-detail.js, tag=节点参数, timeout=10, img-url=doc.text.magnifyingglass.system

@@ -1,0 +1,22 @@
+#!name = NodeSeek 签到
+#!desc = NodeSeek、DeepFlood 每日签到。登录后打开一次个人主页获取 Cookie，之后每天自动签到。
+#!author = binbankm
+#!icon = https://raw.githubusercontent.com/sooyaaabo/IconLibrary/main/App/NodeSeek.png
+#!tag = 签到
+#!loon_version = 3.5.1(983)
+
+[Argument]
+Cookie = switch, true, false, tag = 获取 Cookie, desc = 拿到 Cookie 后可关掉
+Cron = input, "0 5 9 * * *", tag = 签到时间, desc = cron 表达式（秒 分 时 日 月 周），默认每天 09:05
+Mode = select, "fixed", "random", tag = 鸡腿奖励, desc = fixed 固定 5 个，random 随机
+
+[Rule]
+DOMAIN-SUFFIX, nodeseek.com, PROXY
+DOMAIN-SUFFIX, deepflood.com, PROXY
+
+[Script]
+request if ${url} ~= /^https:\/\/www\.(nodeseek|deepflood)\.com\/api\/account\/getInfo\/\d+/i then script("https://raw.githubusercontent.com/binbankm/My/main/Scripts/Common/nodeseek.js") with enable=${Cookie}, tag="NodeSeek 获取 Cookie"
+cron ${Cron} then script("https://raw.githubusercontent.com/binbankm/My/main/Scripts/Common/nodeseek.js", {${Mode}}) with tag="NodeSeek 签到", timeout=60
+
+[MitM]
+hostname = www.nodeseek.com, www.deepflood.com

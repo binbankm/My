@@ -1,0 +1,13 @@
+{
+  "name": "binbankm/My",
+  "description": "lbyan 自用脚本",
+  "task": [
+    {
+      "config": "5 9 * * * https://raw.githubusercontent.com/binbankm/My/main/Scripts/Common/nodeseek.js, tag=NodeSeek签到, img-url=calendar.badge.checkmark.system, enabled=true",
+      "addons": "https://raw.githubusercontent.com/binbankm/My/main/Scripts/QuantumultX/nodeseek.snippet, tag=NodeSeek签到"
+    },
+    {
+      "config": "event-interaction https://raw.githubusercontent.com/binbankm/My/main/Scripts/QuantumultX/node-detail.js, tag=节点参数, img-url=doc.text.magnifyingglass.system, enabled=true"
+    }
+  ]
+}

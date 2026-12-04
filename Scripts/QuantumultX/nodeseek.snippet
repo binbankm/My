@@ -1,0 +1,6 @@
+#!name = NodeSeek 签到
+#!desc = 登录后打开一次个人主页获取 Cookie；签到定时任务在配置 [task_local] 里
+
+hostname = www.nodeseek.com, www.deepflood.com
+
+^https:\/\/www\.(nodeseek|deepflood)\.com\/api\/account\/getInfo\/\d+ url script-request-header https://raw.githubusercontent.com/binbankm/My/main/Scripts/Common/nodeseek.js
