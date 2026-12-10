@@ -1,0 +1,10 @@
+{
+  "name": "binbankm/My",
+  "description": "NodeSeek & DeepFlood 每日签到，一个任务签两个站",
+  "task": [
+    {
+      "config": "5 8 * * * https://raw.githubusercontent.com/binbankm/My/main/Script/JS/NodeSeek.js, tag=NodeSeek签到, img-url=https://raw.githubusercontent.com/binbankm/My/main/Script/Icon/NodeSeek.png, enabled=true",
+      "addons": "https://raw.githubusercontent.com/binbankm/My/main/Script/QuantumultX/NodeSeek.snippet, tag=NodeSeek签到"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+#!name = NodeSeek & DeepFlood 签到
+#!desc = 登录后进个人主页获取 Cookie，弹出「Cookie 成功」后关掉这条重写
+#!author = binbankm
+#!homepage = https://github.com/binbankm/My
+#!icon = https://raw.githubusercontent.com/binbankm/My/main/Script/Icon/NodeSeek.png
+
+hostname = www.nodeseek.com, www.deepflood.com
+
+^https:\/\/www\.(nodeseek|deepflood)\.com\/api\/account\/getInfo\/\d+\?(?:[^#]*&)?readme=1(?:&[^#]*)?$ url script-request-header https://raw.githubusercontent.com/binbankm/My/main/Script/JS/NodeSeek.js

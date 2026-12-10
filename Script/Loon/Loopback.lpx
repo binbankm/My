@@ -1,0 +1,13 @@
+#!name=本机回环
+#!desc=把 10.7.0.1 反射回本机，给 SideStore、LiveContainer、StikDebug 用，替代 LocalDevVPN。启用后断开再连接 Loon 生效
+#!icon=https://raw.githubusercontent.com/binbankm/My/main/Script/Icon/Loopback.png
+#!author=binbankm
+#!homepage=https://github.com/binbankm/My
+#!loon_version=3.5.3(1007)
+
+[General]
+ipv6-vif = off
+include-tun = 10.7.0.1/32
+
+[IP Rewrite]
+10.7.0.1 = reflect

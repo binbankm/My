@@ -1,0 +1,27 @@
+#!name = NodeSeek & DeepFlood 签到
+#!desc = NodeSeek、DeepFlood 每日签到。登录后进个人主页获取 Cookie，成功后在参数里关掉 Cookie 开关。一个定时任务同时签两个站，默认固定 5 个鸡腿。
+#!author = binbankm
+#!homepage = https://github.com/binbankm/My
+#!icon = https://raw.githubusercontent.com/binbankm/My/main/Script/Icon/NodeSeek.png
+#!openUrl = https://www.nodeseek.com
+#!tag = 签到
+#!loon_version = 3.5.3(1014)
+#!date = 2026-12-10
+
+[Argument]
+Cookie = switch, true, false, tag = 获取 Cookie, desc = 抓到 Cookie 后关掉
+Task = switch, true, false, tag = 定时签到, desc = 每天自动签到
+Cron = input, "0 5 8 * * *", tag = 签到时间 Cron, desc = 默认每天 8:05
+Mode-NodeSeek = select, "default", "random", tag = NodeSeek 鸡腿模式, desc = default 固定 5 个，random 随机
+Mode-DeepFlood = select, "default", "random", tag = DeepFlood 鸡腿模式, desc = default 固定 5 个，random 随机
+
+[Rule]
+DOMAIN-SUFFIX, nodeseek.com, PROXY
+DOMAIN-SUFFIX, deepflood.com, PROXY
+
+[Script]
+request if ${url} ~= /^https:\/\/www\.(nodeseek|deepflood)\.com\/api\/account\/getInfo\/\d+\?(?:[^#]*&)?readme=1(?:&[^#]*)?$/i then script("https://raw.githubusercontent.com/binbankm/My/main/Script/JS/NodeSeek.js") with enable=${Cookie}, tag="NodeSeek 获取Cookie"
+cron ${Cron} then script("https://raw.githubusercontent.com/binbankm/My/main/Script/JS/NodeSeek.js", {${Mode-NodeSeek}, ${Mode-DeepFlood}}) with enable=${Task}, tag="NodeSeek 定时签到"
+
+[MitM]
+hostname = www.nodeseek.com, www.deepflood.com
